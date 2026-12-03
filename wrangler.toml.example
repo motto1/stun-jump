@@ -1,0 +1,21 @@
+name = "stun-jump"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[vars]
+ZONE_ID = "你的 Cloudflare Zone ID"
+
+[[kv_namespaces]]
+binding = "STUN"
+id = "wrangler kv namespace create STUN 输出的 id"
+
+# 跳转入口：go.example.com/<name>/
+[[routes]]
+pattern = "go.example.com"
+custom_domain = true
+
+# 固定入口（网页 + App）
+[[routes]]
+pattern = "photos.example.com"
+custom_domain = true
